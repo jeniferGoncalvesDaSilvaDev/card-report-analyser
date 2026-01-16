@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: credit-card-analyzer
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+    fromDatabase:
+      name: credit-card-db
+      property: connectionString
+
+databases:
+  - name: credit-card-db
+    plan: free
+    databaseName: credit_card_reports
+    user: credit_card_user
+
+version: "1"
